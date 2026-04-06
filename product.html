@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — ElecZio</title>
+  <meta name="description" content="Product details — ElecZio" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/product.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <!-- ===== Navbar + Cart inject hoga ===== -->
+  <div id="app-shell"></div>
+
+  <!-- ===== Main Product Section ===== -->
+  <main class="product-page" id="product-page">
+
+    <!-- Will be filled by JS after reading ?id= from URL -->
+    <div class="container">
+      <div class="product-not-found" id="not-found" style="display:none;">
+        <div class="not-found-icon">🔍</div>
+        <h2>Product Not Found</h2>
+        <p>The product you're looking for doesn't exist.</p>
+        <a href="shop.html" class="btn btn-primary">Browse All Products →</a>
+      </div>
+    </div>
+
+    <!-- Product Detail Layout (hidden until JS loads) -->
+    <div id="product-detail" style="display:none;">
+
+      <!-- ===== Breadcrumb ===== -->
+      <div class="breadcrumb-bar">
+        <div class="container">
+          <nav class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="bc-sep">›</span>
+            <a href="shop.html">Shop</a>
+            <span class="bc-sep">›</span>
+            <span id="bc-product-name">Product</span>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ===== Product Hero ===== -->
+      <section class="product-hero-section">
+        <div class="container">
+          <div class="product-hero-grid">
+
+            <!-- LEFT: Image -->
+            <div class="product-image-col">
+              <div class="product-main-img-wrap glass-card" id="product-img-wrap">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+
+            <!-- RIGHT: Info -->
+            <div class="product-info-col">
+
+              <div class="product-top-meta">
+                <span class="product-category-tag" id="product-cat-tag">Category</span>
+                <span class="product-badge-tag" id="product-badge-tag" style="display:none;"></span>
+              </div>
+
+              <h1 class="product-title" id="product-title">Product Name</h1>
+
+              <div class="product-rating-row" id="product-rating-row">
+                <!-- Stars filled by JS -->
+              </div>
+
+              <p class="product-short-desc" id="product-short-desc">Description</p>
+
+              <div class="product-price-block">
+                <span class="product-big-price" id="product-big-price">Rs. 0</span>
+                <span class="product-price-note">Inclusive of all taxes</span>
+              </div>
+
+              <!-- Quantity + Add to Cart -->
+              <div class="product-actions">
+                <div class="qty-control">
+                  <button class="qty-ctrl-btn" id="qty-minus">−</button>
+                  <span class="qty-display" id="qty-display">1</span>
+                  <button class="qty-ctrl-btn" id="qty-plus">+</button>
+                </div>
+                <button class="btn btn-primary product-add-btn" id="product-add-btn">
+                  🛒 Add to Cart
+                </button>
+              </div>
+
+              <!-- Delivery Info -->
+              <div class="delivery-info glass-card">
+                <div class="delivery-item">
+                  <span class="di-icon">🚚</span>
+                  <div>
+                    <div class="di-title">Free Delivery</div>
+                    <div class="di-sub">On orders above Rs. 2,000</div>
+                  </div>
+                </div>
+                <div class="delivery-item">
+                  <span class="di-icon">↩️</span>
+                  <div>
+                    <div class="di-title">7-Day Returns</div>
+                    <div class="di-sub">Easy hassle-free returns</div>
+                  </div>
+                </div>
+                <div class="delivery-item">
+                  <span class="di-icon">🔒</span>
+                  <div>
+                    <div class="di-title">Secure Order</div>
+                    <div class="di-sub">Cash on Delivery available</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Product Details Tabs ===== -->
+      <section class="product-tabs-section">
+        <div class="container">
+          <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="description">Description</button>
+            <button class="tab-btn" data-tab="specs">Specifications</button>
+            <button class="tab-btn" data-tab="features">Key Features</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-description">
+            <div class="tab-content glass-card">
+              <p id="full-desc-text"></p>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-specs">
+            <div class="tab-content glass-card">
+              <div class="specs-grid" id="specs-grid">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-features">
+            <div class="tab-content glass-card">
+              <ul class="features-list" id="features-list">
+                <!-- Filled by JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Related Products ===== -->
+      <section class="related-section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-tag">More Products</div>
+            <h2 class="section-title">You May Also Like</h2>
+          </div>
+          <div class="related-grid" id="related-grid">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <!-- end product-detail -->
+
+  </main>
+
+  <div id="footer-inject"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ===== Navbar + footer inject =====
+    document.getElementById('app-shell').innerHTML = renderNavbar('shop.html');
+    document.getElementById('footer-inject').innerHTML = renderFooter();
+    document.getElementById('cart-empty').style.display = 'flex';
+
+    // ===== URL se product ID nikalo =====
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get('id'));
+    const product = PRODUCTS.find(p => p.id === productId);
+
+    if (!product) {
+      // Product nahi mila
+      document.getElementById('not-found').style.display = 'flex';
+    } else {
+      // ===== Page title update karo =====
+      document.title = `${product.name} — ElecZio`;
+
+      // ===== Show detail section =====
+      document.getElementById('product-detail').style.display = 'block';
+
+      // ===== Breadcrumb =====
+      document.getElementById('bc-product-name').textContent = product.name;
+
+      // ===== Product Image =====
+      const imgWrap = document.getElementById('product-img-wrap');
+      if (product.img) {
+        imgWrap.innerHTML = `<img src="${product.img}" alt="${product.name}" class="product-detail-img" />`;
+      } else {
+        imgWrap.innerHTML = `<div class="product-detail-emoji">${product.emoji}</div>`;
+      }
+
+      // ===== Category + Badge =====
+      document.getElementById('product-cat-tag').textContent = product.category.charAt(0).toUpperCase() + product.category.slice(1);
+
+      const badgeEl = document.getElementById('product-badge-tag');
+      if (product.badge) {
+        badgeEl.textContent = product.badge;
+        badgeEl.style.display = 'inline-flex';
+      }
+
+      // ===== Title =====
+      document.getElementById('product-title').textContent = product.name;
+
+      // ===== Rating Stars =====
+      const ratingRow = document.getElementById('product-rating-row');
+      const starsHTML = '★'.repeat(product.rating) + '☆'.repeat(5 - product.rating);
+      ratingRow.innerHTML = `
+        <span class="detail-stars">${starsHTML}</span>
+        <span class="detail-rating-num">${product.rating}.0 / 5.0</span>
+        <span class="detail-reviews">(Verified Purchase)</span>
+      `;
+
+      // ===== Short description =====
+      document.getElementById('product-short-desc').textContent = product.desc;
+
+      // ===== Price =====
+      document.getElementById('product-big-price').textContent = `Rs. ${product.price.toLocaleString()}`;
+
+      // ===== Full Description Tab =====
+      document.getElementById('full-desc-text').textContent = product.fullDesc || product.desc;
+
+      // ===== Specs Tab =====
+      const specsGrid = document.getElementById('specs-grid');
+      if (product.specs && product.specs.length) {
+        specsGrid.innerHTML = product.specs.map(s => `
+          <div class="spec-row">
+            <span class="spec-label">${s.label}</span>
+            <span class="spec-value">${s.value}</span>
+          </div>
+        `).join('');
+      } else {
+        specsGrid.innerHTML = '<p style="color:var(--white70)">No specifications available.</p>';
+      }
+
+      // ===== Features Tab =====
+      const featuresList = document.getElementById('features-list');
+      if (product.features && product.features.length) {
+        featuresList.innerHTML = product.features.map(f => `
+          <li class="feature-item">
+            <span class="feature-check">✓</span>
+            <span>${f}</span>
+          </li>
+        `).join('');
+      } else {
+        featuresList.innerHTML = '<li style="color:var(--white70)">No features listed.</li>';
+      }
+
+      // ===== Quantity Control =====
+      let qty = 1;
+      document.getElementById('qty-minus').addEventListener('click', () => {
+        if (qty > 1) { qty--; document.getElementById('qty-display').textContent = qty; }
+      });
+      document.getElementById('qty-plus').addEventListener('click', () => {
+        if (qty < 20) { qty++; document.getElementById('qty-display').textContent = qty; }
+      });
+
+      // ===== Add to Cart Button =====
+      document.getElementById('product-add-btn').addEventListener('click', () => {
+        for (let i = 0; i < qty; i++) {
+          addToCart({ id: product.id, name: product.name, price: product.price, emoji: product.emoji, img: product.img || '' });
+        }
+        const btn = document.getElementById('product-add-btn');
+        btn.textContent = `✓ Added ${qty} to Cart!`;
+        btn.style.background = 'rgba(255,255,255,0.85)';
+        setTimeout(() => {
+          btn.textContent = '🛒 Add to Cart';
+          btn.style.background = '';
+        }, 2000);
+      });
+
+      // ===== Related Products (same category, exclude self) =====
+      const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      const relatedFallback = related.length < 2
+        ? PRODUCTS.filter(p => p.id !== product.id).slice(0, 4)
+        : related;
+
+      document.getElementById('related-grid').innerHTML = relatedFallback.map(p => {
+        const imgH = p.img
+          ? `<div class="related-img-wrap"><img src="${p.img}" alt="${p.name}" class="related-img" loading="lazy"/></div>`
+          : `<div class="related-emoji-wrap">${p.emoji}</div>`;
+        return `
+          <div class="related-card glass-card" onclick="window.location.href='product.html?id=${p.id}'" style="cursor:pointer;">
+            ${imgH}
+            <div class="related-info">
+              <div class="related-rating">${'★'.repeat(p.rating)}${'☆'.repeat(5-p.rating)}</div>
+              <div class="related-name">${p.name}</div>
+              <div class="related-price">Rs. ${p.price.toLocaleString()}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+    }
+
+    // ===== Tabs Logic =====
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ===== Scroll Reveal =====
+    setTimeout(() => initScrollReveal(), 100);
+  </script>
+</body>
+</html>

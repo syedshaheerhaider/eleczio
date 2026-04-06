@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElecZio — Wholesale Smartphone Accessories</title>
+  <meta name="description" content="Pakistan's #1 wholesale smartphone accessories store. Premium quality chargers, cases, earbuds & more." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <!-- ===== Navbar Inject hoga JS se ===== -->
+  <div id="app-shell"></div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="container hero-container">
+
+      <!-- LEFT: Text Content -->
+      <div class="hero-left">
+        <div class="hero-tag reveal">
+          <span class="dot"></span> Pakistan's #1 Wholesale Store
+        </div>
+        <h1 class="hero-title reveal">
+          ElecZio<span class="hero-dot">.</span>
+        </h1>
+        <p class="hero-tagline reveal">
+          Wholesale smartphone accessories for every device — premium quality, unbeatable prices.
+        </p>
+        <div class="hero-stats reveal">
+          <div class="hero-stat">
+            <span class="hero-stat-num">50+</span>
+            <span class="hero-stat-label">Products</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">10K+</span>
+            <span class="hero-stat-label">Happy Customers</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">All Pakistan</span>
+            <span class="hero-stat-label">Delivery</span>
+          </div>
+        </div>
+        <div class="hero-btns reveal">
+          <a href="shop.html" class="btn btn-primary">Shop Now →</a>
+          <a href="#featured" class="btn btn-outline">View Products</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Glassmorphic Hero Card -->
+      <div class="hero-right reveal">
+        <div class="hero-card-wrap">
+          <!-- Floating background orbs -->
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+
+          <!-- Main hero card with 3D tilt -->
+          <div class="hero-card glass-card" data-tilt>
+            <div class="hero-card-header">
+              <span class="hero-card-badge">⚡ New Arrivals</span>
+              <span class="hero-card-time">Just dropped</span>
+            </div>
+            <div class="hero-card-products">
+              <div class="hero-product-item floating-1" onclick="window.location.href='product.html?id=4'" style="cursor:pointer;">
+                <div class="hero-product-img-wrap">
+                  <img src="images/earbuds.jpg" alt="Wireless Earbuds" class="hero-product-img" />
+                </div>
+                <div>
+                  <div class="hero-product-name">Ronin Wireless Earbuds</div>
+                  <div class="hero-product-price">Rs. 2,499</div>
+                </div>
+              </div>
+              <div class="hero-product-item floating-2" onclick="window.location.href='product.html?id=2'" style="cursor:pointer;">
+                <div class="hero-product-img-wrap">
+                  <img src="images/fast-charger.jpg" alt="Fast Charger" class="hero-product-img" />
+                </div>
+                <div>
+                  <div class="hero-product-name">65W GaN Fast Charger</div>
+                  <div class="hero-product-price">Rs. 1,299</div>
+                </div>
+              </div>
+              <div class="hero-product-item floating-3" onclick="window.location.href='product.html?id=1'" style="cursor:pointer;">
+                <div class="hero-product-img-wrap">
+                  <img src="images/tempered-glass.jpg" alt="Tempered Glass" class="hero-product-img" />
+                </div>
+                <div>
+                  <div class="hero-product-name">OG Tempered Glass</div>
+                  <div class="hero-product-price">Rs. 299</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span class="hero-card-trust">✓ Free Delivery on orders Rs.2000+</span>
+            </div>
+          </div>
+
+          <!-- Floating mini cards -->
+          <div class="mini-card mini-card-1 glass-card float-anim">
+            <span>🔥</span> 10K+ Orders
+          </div>
+          <div class="mini-card mini-card-2 glass-card float-anim-rev">
+            <span>⭐</span> 4.9 Rating
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hero background grain -->
+    <div class="hero-grain"></div>
+  </section>
+
+  <!-- ===== CATEGORIES STRIP ===== -->
+  <section class="categories-strip">
+    <div class="container">
+      <div class="categories-scroll">
+        <div class="cat-item"><span>⚡</span> Charging</div>
+        <div class="cat-item"><span>📱</span> Cases</div>
+        <div class="cat-item"><span>🛡️</span> Protection</div>
+        <div class="cat-item"><span>🎧</span> Audio</div>
+        <div class="cat-item"><span>💡</span> Accessories</div>
+        <div class="cat-item"><span>🔌</span> Cables</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PRODUCTS ===== -->
+  <section class="products-section" id="featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Featured Products</div>
+        <h2 class="section-title">Bestselling Accessories</h2>
+        <p class="section-sub">Hand-picked premium accessories for maximum quality and value</p>
+      </div>
+      <div class="products-grid" id="featured-grid">
+        <!-- Products inject via JS -->
+      </div>
+      <div class="text-center reveal" style="margin-top: 48px;">
+        <a href="shop.html" class="btn btn-outline">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Why ElecZio</div>
+        <h2 class="section-title">Built for Wholesale Buyers</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card glass-card reveal">
+          <div class="why-icon">🏆</div>
+          <h3>Premium Quality</h3>
+          <p>Every product is quality tested before dispatch. No compromises on materials or performance.</p>
+        </div>
+        <div class="why-card glass-card reveal">
+          <div class="why-icon">🚀</div>
+          <h3>Fast Delivery</h3>
+          <p>Nationwide delivery across Pakistan within 2–4 business days. Free shipping over Rs. 2000.</p>
+        </div>
+        <div class="why-card glass-card reveal">
+          <div class="why-icon">💰</div>
+          <h3>Wholesale Prices</h3>
+          <p>Bulk discounts available. The more you order, the more you save. Perfect for retailers.</p>
+        </div>
+        <div class="why-card glass-card reveal">
+          <div class="why-icon">🛡️</div>
+          <h3>7-Day Returns</h3>
+          <p>Not satisfied? Return within 7 days for a full refund. Your satisfaction is guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS PREVIEW ===== -->
+  <section class="reviews-preview-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Customer Love</div>
+        <h2 class="section-title">What Our Buyers Say</h2>
+      </div>
+      <div class="reviews-preview-grid" id="reviews-preview">
+        <!-- Filled via JS -->
+      </div>
+      <div class="text-center reveal" style="margin-top: 48px;">
+        <a href="reviews.html" class="btn btn-outline">Read All Reviews →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <div id="footer-inject"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ===== Navbar aur Footer inject karo =====
+    document.getElementById('app-shell').innerHTML = renderNavbar('index.html');
+    document.getElementById('footer-inject').innerHTML = renderFooter();
+
+    // ===== Cart empty state show karo =====
+    document.getElementById('cart-empty').style.display = 'flex';
+
+    // ===== Featured products - best 8 with real images =====
+    const featuredIds = [4, 19, 27, 23, 31, 29, 38, 21];
+    const featured = featuredIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+    document.getElementById('featured-grid').innerHTML = featured.map(createProductCard).join('');
+
+    // ===== Reviews Preview =====
+    const previewReviews = [
+      { name: "Ali Hassan", rating: 5, text: "Masha Allah bohot umda maal hai. Fast charger ne phone ko rocket bana diya! Bilkul recommend karunga." },
+      { name: "Fatima Malik", rating: 5, text: "Glass protector ekdum perfect laga, koi bubble nahi. Quality dekhke dil khush ho gaya. Dobara zaroor order karunga." },
+      { name: "Usman Raza", rating: 5, text: "Earbuds ka sound quality jawab nahi. Delivery bhi 2 din mein aa gayi. ElecZio se hi aage bhi khareedunga!" },
+    ];
+
+    document.getElementById('reviews-preview').innerHTML = previewReviews.map(r => `
+      <div class="review-preview-card glass-card reveal">
+        <div class="review-stars">${'★'.repeat(r.rating)}</div>
+        <p class="review-text">"${r.text}"</p>
+        <div class="review-author">— ${r.name}</div>
+      </div>
+    `).join('');
+
+    // ===== Re-init scroll reveal for dynamic content =====
+    setTimeout(() => initScrollReveal(), 100);
+  </script>
+</body>
+</html>

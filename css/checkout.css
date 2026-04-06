@@ -1,0 +1,455 @@
+/* ===== Checkout Page CSS ===== */
+
+.checkout-section {
+  padding: 120px 0 100px;
+  min-height: 100vh;
+}
+
+.checkout-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.checkout-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 12px 0 8px;
+}
+
+.checkout-sub {
+  color: var(--white70);
+  font-size: 0.9rem;
+}
+
+/* ===== Layout ===== */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ===== Form Card ===== */
+.checkout-form-card {
+  padding: 36px;
+}
+
+.form-section-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Payment Note */
+.payment-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.payment-note-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.payment-note-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.payment-note-sub {
+  font-size: 0.78rem;
+  color: var(--white70);
+}
+
+.place-order-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 1rem;
+}
+
+/* ===== Order Summary ===== */
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 100px;
+}
+
+.order-summary-card {
+  padding: 28px;
+}
+
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--white20) transparent;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-item-img {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: var(--white05);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.order-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-item-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order-item-qty {
+  font-size: 0.75rem;
+  color: var(--white70);
+}
+
+.order-item-price {
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.order-total-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 16px;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--white70);
+}
+
+.order-row-total {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--white);
+  padding-top: 10px;
+  border-top: 1px solid var(--glass-border);
+  margin-top: 4px;
+}
+
+/* Trust Badges */
+.trust-badges {
+  display: flex;
+  justify-content: space-around;
+  padding: 18px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--white70);
+}
+
+/* Empty checkout */
+.empty-checkout {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  color: var(--white70);
+  font-size: 0.88rem;
+}
+
+/* ===== Confirmation Modal ===== */
+.confirm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.confirm-modal-overlay.open {
+  opacity: 1;
+}
+
+.confirm-modal {
+  max-width: 480px;
+  width: 100%;
+  padding: 48px 40px;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.confirm-modal-overlay.open .confirm-modal {
+  transform: scale(1);
+}
+
+.confirm-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+.confirm-title {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.confirm-msg {
+  font-size: 0.9rem;
+  color: var(--white70);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.confirm-order-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--white10);
+  border: 1px solid var(--glass-border);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.confirm-detail {
+  font-size: 0.8rem;
+  color: var(--white70);
+  margin-bottom: 28px;
+}
+
+.confirm-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  /* Tablet: single column layout */
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .order-summary,
+  .checkout-form-wrap {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Order summary comes first on tablet */
+  .order-summary {
+    position: static;
+    order: -1;
+  }
+
+  /* Shorter scroll area on tablet */
+  .order-items {
+    max-height: 200px;
+  }
+
+  .order-summary-card,
+  .checkout-form-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Prevent horizontal overflow on mobile */
+  .checkout-section {
+    padding: 100px 0 60px;
+    overflow-x: hidden;
+  }
+
+  .checkout-layout {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .order-summary-card,
+  .checkout-form-card,
+  .trust-badges {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Fix order item row so price doesn't overflow */
+  .order-item {
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .order-item-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .order-item-price {
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  /* Reduce form card padding on mobile */
+  .checkout-form-card {
+    padding: 22px 18px;
+  }
+
+  /* Stack name & email fields on mobile */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reduce confirmation modal padding */
+  .confirm-modal {
+    padding: 32px 20px;
+    margin: 0 16px; /* Prevent touching screen edges */
+  }
+
+  /* Stack trust badges vertically */
+  .trust-badges {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  /* Order summary card padding reduction */
+  .order-summary-card {
+    padding: 20px 18px;
+  }
+
+  /* Confirmation buttons stack on mobile */
+  .confirm-btns {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Each confirm button full width */
+  .confirm-btns .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small phones: tighten spacing */
+  .checkout-section {
+    padding: 90px 0 50px;
+  }
+
+  /* Very compact form card on small phones */
+  .checkout-form-card {
+    padding: 18px 14px;
+  }
+
+  /* Smaller confirmation modal on very small phones */
+  .confirm-modal {
+    padding: 24px 16px;
+    margin: 0 12px;
+  }
+
+  /* Confirmation icon smaller */
+  .confirm-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+  }
+
+  /* Confirmation title smaller */
+  .confirm-title {
+    font-size: 1.5rem;
+  }
+
+  /* Confirmation message smaller */
+  .confirm-msg {
+    font-size: 0.84rem;
+  }
+
+  /* Place order button full width */
+  .place-order-btn {
+    padding: 14px 18px;
+    font-size: 0.9rem;
+  }
+
+  /* Order item name smaller */
+  .order-item-name {
+    font-size: 0.78rem;
+  }
+
+  /* Order item price smaller */
+  .order-item-price {
+    font-size: 0.78rem;
+  }
+
+  /* Trust badge icon smaller */
+  .trust-item {
+    font-size: 0.75rem;
+  }
+}

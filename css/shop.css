@@ -1,0 +1,276 @@
+/* ===== Shop Page CSS ===== */
+/* Shop page ke liye styles */
+
+/* ===== Page Hero ===== */
+.page-hero {
+  padding: 140px 0 60px;
+  text-align: center;
+}
+
+.page-hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 12px 0;
+}
+
+.page-hero-sub {
+  color: var(--white70);
+  font-size: 0.95rem;
+}
+
+/* ===== Shop Section ===== */
+.shop-section {
+  padding: 0 0 100px;
+}
+
+/* ===== Filters ===== */
+.shop-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.filter-tab {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white70);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.filter-tab:hover {
+  color: var(--white);
+  background: var(--white10);
+}
+
+.filter-tab.active {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+
+.shop-sort select {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.shop-sort select:hover {
+  background: var(--white10);
+}
+
+.shop-sort select option {
+  background: var(--dark2);
+  color: var(--white);
+}
+
+/* ===== Shop Meta ===== */
+.shop-meta {
+  margin-bottom: 28px;
+}
+
+.shop-meta span {
+  font-size: 0.82rem;
+  color: var(--white70);
+}
+
+/* ===== Product Image (real photo) ===== */
+.product-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--dark2);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.07);
+}
+
+/* ===== Shop Grid ===== */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ===== Product Card (reuse from index.css via JS class) ===== */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--white20);
+}
+
+.product-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--white);
+  color: var(--black);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.product-emoji {
+  font-size: 4rem;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white05);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+
+.product-card:hover .product-emoji {
+  transform: scale(1.1);
+}
+
+.product-info {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-rating {
+  font-size: 0.72rem;
+  color: var(--white70);
+  letter-spacing: 3px;
+}
+
+.product-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: nowrap;
+}
+
+.product-price {
+  font-size: 1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.add-to-cart-btn {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  padding: 8px 14px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .shop-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
+
+@media (max-width: 768px) {
+  .page-hero { padding: 100px 0 36px; }
+
+  .shop-filters { flex-direction: column; align-items: flex-start; }
+  .filter-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+
+  /* 2-column vertical cards */
+  .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  .product-card { flex-direction: column; }
+
+  .product-img-wrap {
+    width: 100%; height: 150px; aspect-ratio: unset;
+    border-bottom: 1px solid var(--glass-border); border-right: none; min-width: unset;
+  }
+
+  .product-emoji {
+    width: 100%; height: 100px; font-size: 2.8rem; padding: 16px;
+    border-bottom: 1px solid var(--glass-border); border-right: none; min-width: unset;
+  }
+
+  .product-info { padding: 12px 14px 14px; gap: 5px; }
+  .product-name { font-size: 0.82rem; }
+  .product-footer { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 8px; }
+  .add-to-cart-btn { width: 100%; justify-content: center; font-size: 0.74rem; padding: 9px 12px; }
+}
+
+@media (max-width: 480px) {
+  /* 2-column vertical cards on small phones */
+  .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  .product-card { flex-direction: column; min-height: unset; }
+
+  .product-img-wrap {
+    width: 100%; height: 130px; aspect-ratio: unset;
+    border-bottom: 1px solid var(--glass-border); border-right: none; min-width: unset;
+  }
+
+  .product-img { width: 100%; height: 100%; object-fit: cover; }
+
+  .product-emoji {
+    width: 100%; height: 90px; font-size: 2.2rem; padding: 14px;
+    border-bottom: 1px solid var(--glass-border); border-right: none; min-width: unset;
+  }
+
+  .product-info { padding: 10px 10px 12px; gap: 4px; }
+  .product-rating { font-size: 0.65rem; }
+  .product-name { font-size: 0.76rem; line-height: 1.25; }
+  .product-footer { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 6px; }
+  .product-price { font-size: 0.84rem; font-weight: 800; }
+  .add-to-cart-btn { width: 100%; justify-content: center; font-size: 0.68rem; padding: 8px 8px; }
+}

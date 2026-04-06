@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — ElecZio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner reveal">
+        <div class="section-tag">Get in Touch</div>
+        <h1 class="page-hero-title">Contact Us</h1>
+        <p class="page-hero-sub">We're here to help — reach out anytime</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Contact Info -->
+        <div class="contact-info reveal">
+          <h2 class="contact-heading">Let's Talk</h2>
+          <p class="contact-desc">Have questions about our products, wholesale pricing, or your order? We're just a message away.</p>
+
+          <div class="contact-methods">
+            <div class="contact-method glass-card">
+              <div class="contact-method-icon">📞</div>
+              <div>
+                <div class="contact-method-label">Phone / WhatsApp</div>
+                <a href="tel:+923001234567" class="contact-method-val">+92 300 1234567</a>
+              </div>
+            </div>
+            <div class="contact-method glass-card">
+              <div class="contact-method-icon">✉️</div>
+              <div>
+                <div class="contact-method-label">Email</div>
+                <a href="mailto:info@eleczio.pk" class="contact-method-val">info@eleczio.pk</a>
+              </div>
+            </div>
+            <div class="contact-method glass-card">
+              <div class="contact-method-icon">📍</div>
+              <div>
+                <div class="contact-method-label">Location</div>
+                <div class="contact-method-val">Lahore, Pakistan</div>
+              </div>
+            </div>
+            <div class="contact-method glass-card">
+              <div class="contact-method-icon">🕐</div>
+              <div>
+                <div class="contact-method-label">Working Hours</div>
+                <div class="contact-method-val">Mon – Sat, 9AM – 8PM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap reveal">
+          <div class="glass-card contact-form-card">
+            <h2 class="form-section-title" style="font-size:1.1rem; font-weight:800; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--glass-border);">Send a Message</h2>
+
+            <div class="contact-form" id="contact-form">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="ct-name" placeholder="Muhammad Ali" />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="ct-email" placeholder="ali@example.com" />
+              </div>
+              <div class="form-group">
+                <label>Subject</label>
+                <input type="text" id="ct-subject" placeholder="Wholesale inquiry, Order issue, etc." />
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea id="ct-message" rows="5" placeholder="Write your message here..."></textarea>
+              </div>
+              <button class="btn btn-primary" id="send-msg-btn" style="width:100%">Send Message →</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-inject"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('app-shell').innerHTML = renderNavbar('contact.html');
+    document.getElementById('footer-inject').innerHTML = renderFooter();
+    document.getElementById('cart-empty').style.display = 'flex';
+
+    document.getElementById('send-msg-btn').addEventListener('click', () => {
+      const name = document.getElementById('ct-name').value.trim();
+      const email = document.getElementById('ct-email').value.trim();
+      const msg = document.getElementById('ct-message').value.trim();
+
+      if (!name || !email || !msg) {
+        showToast('⚠️ Please fill all fields!');
+        return;
+      }
+
+      showToast('✓ Message sent! We\'ll reply soon.');
+      document.getElementById('ct-name').value = '';
+      document.getElementById('ct-email').value = '';
+      document.getElementById('ct-subject').value = '';
+      document.getElementById('ct-message').value = '';
+    });
+  </script>
+</body>
+</html>

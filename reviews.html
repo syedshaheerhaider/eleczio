@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews — ElecZio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/reviews.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <div id="app-shell"></div>
+
+  <!-- ===== Page Hero ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner reveal">
+        <div class="section-tag">Customer Reviews</div>
+        <h1 class="page-hero-title">What People Say</h1>
+        <p class="page-hero-sub">Genuine reviews from our Pakistani customers — Roman Urdu mein</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews Stats ===== -->
+  <section class="reviews-stats-section">
+    <div class="container">
+      <div class="reviews-stats glass-card reveal">
+        <div class="stat-box">
+          <div class="stat-num">4.9</div>
+          <div class="stat-stars">★★★★★</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-num">10K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Submit Review ===== -->
+  <section class="submit-review-section">
+    <div class="container">
+      <div class="submit-review-card glass-card reveal">
+        <h2 class="submit-title">Share Your Experience</h2>
+        <p class="submit-sub">Roman Urdu mein apna review likhein</p>
+
+        <div class="review-form" id="review-form">
+          <!-- Name -->
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="review-name" placeholder="e.g. Ali Hassan" />
+          </div>
+
+          <!-- Star Rating -->
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="stars" id="star-input">
+              <span class="star" data-val="1">★</span>
+              <span class="star" data-val="2">★</span>
+              <span class="star" data-val="3">★</span>
+              <span class="star" data-val="4">★</span>
+              <span class="star" data-val="5">★</span>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label>Review (Roman Urdu mein likhein)</label>
+            <textarea id="review-text" rows="4" placeholder="e.g. Masha Allah bohot umda maal hai..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" id="submit-review-btn" style="width:100%">Submit Review →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reviews Grid ===== -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">All Reviews</div>
+        <h2 class="section-title">Customer Testimonials</h2>
+      </div>
+      <div class="reviews-grid" id="reviews-grid">
+        <!-- Filled via JS -->
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-inject"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('app-shell').innerHTML = renderNavbar('reviews.html');
+    document.getElementById('footer-inject').innerHTML = renderFooter();
+    document.getElementById('cart-empty').style.display = 'flex';
+
+    // ===== Default Pakistani Reviews in Roman Urdu =====
+    const defaultReviews = [
+      { name: "Ali Hassan", city: "Lahore", rating: 5, text: "Masha Allah bohot umda maal hai. Fast charger ne phone ko rocket bana diya! Packaging bhi ekdum zabardast thi. Bilkul recommend karunga sab ko.", date: "2 din pehle" },
+      { name: "Fatima Malik", city: "Karachi", rating: 5, text: "Glass protector ekdum perfect laga, koi bubble nahi aya. Quality dekhke dil khush ho gaya. Delivery bhi waqt pe aayi. Dobara zaroor order karunga.", date: "1 hafta pehle" },
+      { name: "Usman Raza", city: "Islamabad", rating: 5, text: "Earbuds ka sound quality jawab nahi. Noise cancellation itna zyada hai ke bahar ki awaaz bilkul nahi aati. Battery bhi full din chalti hai!", date: "3 din pehle" },
+      { name: "Sana Ahmed", city: "Faisalabad", rating: 4, text: "Phone case bahut sundar hai aur fit bhi perfect hai. Silicone quality bohot achi lagti hai. Price bhi reasonable tha. Thodi delivery thodi late thi lekin theek hai.", date: "5 din pehle" },
+      { name: "Bilal Khan", city: "Rawalpindi", rating: 5, text: "Wireless charger ne zindagi aasan kar di. Ab cable dhundne ki zaroorat nahi. ElecZio se phir order karunga, yeh log qabil e aitbar hain!", date: "1 din pehle" },
+      { name: "Zara Siddiqui", city: "Multan", rating: 5, text: "Power bank ka design aur quality dono zabardast hai. 10000mAh mein 3 baar phone charge hua. Magnetic feature bhi kaam karta hai. Paise vasool!", date: "4 din pehle" },
+      { name: "Hassan Nawaz", city: "Peshawar", rating: 4, text: "Cable bahut mazboot hai, nylon braiding ekdum solid. 240W charging support sunke hairaan hua magar hai sach mein. Quality mein koi cheating nahi.", date: "1 hafta pehle" },
+      { name: "Ayesha Butt", city: "Gujranwala", rating: 5, text: "Ring holder ne phone girane se bachaya kai baar. 360 degree ghoomta hai aur stand ka kaam bhi karta hai. Rs 199 mein itna fayda? Wah ElecZio wah!", date: "2 hafta pehle" },
+      { name: "Imran Shah", city: "Sialkot", rating: 5, text: "Leather case ke saath wallet bhi hai, ab alag wallet nahi chahiye. RFID blocking feature ne credit card bhi protect kar rakha hai. Wholesale price pe best quality!", date: "3 din pehle" },
+    ];
+
+    // ===== Reviews localStorage se lao =====
+    function loadReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('eleczio_reviews')) || [];
+        return [...saved, ...defaultReviews];
+      } catch {
+        return defaultReviews;
+      }
+    }
+
+    function saveNewReview(review) {
+      try {
+        const saved = JSON.parse(localStorage.getItem('eleczio_reviews')) || [];
+        saved.unshift(review);
+        localStorage.setItem('eleczio_reviews', JSON.stringify(saved));
+      } catch {}
+    }
+
+    // ===== Render Reviews =====
+    function renderReviews() {
+      const reviews = loadReviews();
+      const grid = document.getElementById('reviews-grid');
+      grid.innerHTML = reviews.map(r => `
+        <div class="review-card glass-card reveal">
+          <div class="review-card-header">
+            <div class="review-avatar">${r.name.charAt(0)}</div>
+            <div class="review-meta">
+              <div class="reviewer-name">${r.name}</div>
+              <div class="reviewer-location">${r.city || 'Pakistan'} · ${r.date || 'Haal hi mein'}</div>
+            </div>
+            <div class="review-rating-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+          </div>
+          <p class="review-body">${r.text}</p>
+        </div>
+      `).join('');
+      setTimeout(() => initScrollReveal(), 50);
+    }
+
+    renderReviews();
+
+    // ===== Star Rating Input =====
+    let selectedRating = 0;
+    const stars = document.querySelectorAll('#star-input .star');
+
+    function updateStars(val) {
+      stars.forEach((s, i) => {
+        s.classList.toggle('filled', i < val);
+      });
+    }
+
+    stars.forEach(star => {
+      star.addEventListener('mouseenter', () => updateStars(parseInt(star.dataset.val)));
+      star.addEventListener('mouseleave', () => updateStars(selectedRating));
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.val);
+        updateStars(selectedRating);
+      });
+    });
+
+    // ===== Submit Review =====
+    document.getElementById('submit-review-btn').addEventListener('click', () => {
+      const name = document.getElementById('review-name').value.trim();
+      const text = document.getElementById('review-text').value.trim();
+
+      // Validation
+      let valid = true;
+
+      if (!name) {
+        document.getElementById('review-name').classList.add('error');
+        valid = false;
+      } else {
+        document.getElementById('review-name').classList.remove('error');
+      }
+
+      if (!text || text.length < 10) {
+        document.getElementById('review-text').classList.add('error');
+        valid = false;
+      } else {
+        document.getElementById('review-text').classList.remove('error');
+      }
+
+      if (selectedRating === 0) {
+        showToast('⚠️ Please select a rating!');
+        valid = false;
+      }
+
+      if (!valid) {
+        showToast('⚠️ Please fill all fields!');
+        return;
+      }
+
+      // Save & Render
+      const newReview = {
+        name,
+        city: 'Pakistan',
+        rating: selectedRating,
+        text,
+        date: 'Abhi abhi'
+      };
+
+      saveNewReview(newReview);
+      renderReviews();
+
+      // Reset form
+      document.getElementById('review-name').value = '';
+      document.getElementById('review-text').value = '';
+      selectedRating = 0;
+      updateStars(0);
+
+      showToast('✓ Review submitted! Shukriya!');
+    });
+  </script>
+</body>
+</html>

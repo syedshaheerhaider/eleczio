@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — ElecZio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+  <div id="app-shell"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner reveal">
+        <div class="section-tag">About Us</div>
+        <h1 class="page-hero-title">Pakistan's Premier Wholesale<br>Accessories Brand</h1>
+        <p class="page-hero-sub">Built on trust, quality, and unbeatable prices since 2020</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="about-story">
+    <div class="container">
+      <div class="about-story-grid">
+        <div class="about-story-text reveal">
+          <div class="section-tag">Our Story</div>
+          <h2 class="about-heading">From Lahore to All of Pakistan</h2>
+          <p>ElecZio started in 2020 with a simple mission: bring premium smartphone accessories to Pakistani retailers at honest wholesale prices. What began as a small operation in Lahore has grown into a trusted nationwide brand.</p>
+          <p>We believe every phone user deserves quality accessories without paying inflated prices. That's why we work directly with manufacturers to cut out middlemen and pass savings directly to you.</p>
+          <p>Today, we serve 10,000+ customers across Pakistan — from individual buyers to large retailers — all with the same commitment to quality and service.</p>
+        </div>
+        <div class="about-stats-col reveal">
+          <div class="about-stat-card glass-card">
+            <div class="about-stat-num">2020</div>
+            <div class="about-stat-label">Founded in Lahore</div>
+          </div>
+          <div class="about-stat-card glass-card">
+            <div class="about-stat-num">10K+</div>
+            <div class="about-stat-label">Happy Customers</div>
+          </div>
+          <div class="about-stat-card glass-card">
+            <div class="about-stat-num">50+</div>
+            <div class="about-stat-label">Premium Products</div>
+          </div>
+          <div class="about-stat-card glass-card">
+            <div class="about-stat-num">All PK</div>
+            <div class="about-stat-label">Nationwide Delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="about-values">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Our Values</div>
+        <h2 class="section-title">What We Stand For</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card glass-card reveal">
+          <div class="value-icon">🏆</div>
+          <h3>Quality First</h3>
+          <p>Every product passes strict quality checks. We only sell what we'd use ourselves.</p>
+        </div>
+        <div class="value-card glass-card reveal">
+          <div class="value-icon">🤝</div>
+          <h3>Trust & Transparency</h3>
+          <p>Honest pricing, no hidden fees. What you see is what you pay.</p>
+        </div>
+        <div class="value-card glass-card reveal">
+          <div class="value-icon">🇵🇰</div>
+          <h3>Made for Pakistan</h3>
+          <p>Designed with Pakistani buyers in mind — COD, Urdu support, local delivery.</p>
+        </div>
+        <div class="value-card glass-card reveal">
+          <div class="value-icon">♻️</div>
+          <h3>Sustainable Packaging</h3>
+          <p>Eco-friendly packaging that protects your order and the environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-inject"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('app-shell').innerHTML = renderNavbar('about.html');
+    document.getElementById('footer-inject').innerHTML = renderFooter();
+    document.getElementById('cart-empty').style.display = 'flex';
+  </script>
+</body>
+</html>

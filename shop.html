@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — ElecZio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <div id="app-shell"></div>
+
+  <!-- ===== Shop Hero ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner reveal">
+        <div class="section-tag">Our Products</div>
+        <h1 class="page-hero-title">Shop All Accessories</h1>
+        <p class="page-hero-sub">Premium smartphone accessories at wholesale prices</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Filters & Products ===== -->
+  <section class="shop-section">
+    <div class="container">
+
+      <!-- Filter Bar -->
+      <div class="shop-filters reveal">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-cat="all">All Products</button>
+          <button class="filter-tab" data-cat="charging">Charging</button>
+          <button class="filter-tab" data-cat="cases">Cases</button>
+          <button class="filter-tab" data-cat="protection">Protection</button>
+          <button class="filter-tab" data-cat="audio">Audio</button>
+          <button class="filter-tab" data-cat="accessories">Accessories</button>
+        </div>
+
+        <div class="shop-sort">
+          <select id="sort-select">
+            <option value="default">Sort By</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Count -->
+      <div class="shop-meta reveal">
+        <span id="product-count">Showing 12 products</span>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid shop-grid" id="shop-grid">
+        <!-- Filled via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <div id="footer-inject"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ===== Navbar inject =====
+    document.getElementById('app-shell').innerHTML = renderNavbar('shop.html');
+    document.getElementById('footer-inject').innerHTML = renderFooter();
+    document.getElementById('cart-empty').style.display = 'flex';
+
+    let currentCat = 'all';
+    let currentSort = 'default';
+
+    // ===== Products filter karo =====
+    function filterAndSort() {
+      let list = [...PRODUCTS];
+
+      // Category filter
+      if (currentCat !== 'all') {
+        list = list.filter(p => p.category === currentCat);
+      }
+
+      // Sort
+      if (currentSort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (currentSort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (currentSort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+      // Render
+      const grid = document.getElementById('shop-grid');
+      const count = document.getElementById('product-count');
+
+      grid.innerHTML = list.map(createProductCard).join('');
+      count.textContent = `Showing ${list.length} product${list.length !== 1 ? 's' : ''}`;
+
+      setTimeout(() => initScrollReveal(), 100);
+    }
+
+    // ===== Filter tabs =====
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        filterAndSort();
+      });
+    });
+
+    // ===== Sort =====
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      filterAndSort();
+    });
+
+    // Initial render
+    filterAndSort();
+  </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — ElecZio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/faq.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <div id="app-shell"></div>
+
+  <!-- ===== Page Hero ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner reveal">
+        <div class="section-tag">Help Center</div>
+        <h1 class="page-hero-title">Frequently Asked Questions</h1>
+        <p class="page-hero-sub">Everything you need to know about ElecZio — orders, delivery, returns & more</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ Stats Bar ===== -->
+  <section class="faq-stats-section">
+    <div class="container">
+      <div class="faq-stats glass-card reveal">
+        <div class="faq-stat-item">
+          <span class="faq-stat-icon">⚡</span>
+          <span class="faq-stat-text">Instant answers to common questions</span>
+        </div>
+        <div class="faq-stat-divider"></div>
+        <div class="faq-stat-item">
+          <span class="faq-stat-icon">📞</span>
+          <span class="faq-stat-text">Still need help? <a href="contact.html">Contact us</a></span>
+        </div>
+        <div class="faq-stat-divider"></div>
+        <div class="faq-stat-item">
+          <span class="faq-stat-icon">🕐</span>
+          <span class="faq-stat-text">Mon–Sat · 9AM to 8PM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ Categories + Accordions ===== -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="faq-layout">
+
+        <!-- Sidebar Category Nav -->
+        <div class="faq-sidebar reveal">
+          <div class="faq-sidebar-inner glass-card">
+            <div class="faq-sidebar-title">Categories</div>
+            <ul class="faq-nav" id="faq-nav">
+              <li><button class="faq-nav-btn active" data-cat="orders">🛒 Orders</button></li>
+              <li><button class="faq-nav-btn" data-cat="delivery">🚚 Delivery</button></li>
+              <li><button class="faq-nav-btn" data-cat="returns">↩️ Returns</button></li>
+              <li><button class="faq-nav-btn" data-cat="products">📦 Products</button></li>
+              <li><button class="faq-nav-btn" data-cat="payment">💳 Payment</button></li>
+              <li><button class="faq-nav-btn" data-cat="wholesale">🏪 Wholesale</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion Panels -->
+        <div class="faq-content reveal">
+
+          <!-- Orders -->
+          <div class="faq-group" data-cat="orders">
+            <div class="faq-group-header">
+              <span class="faq-group-icon">🛒</span>
+              <h2 class="faq-group-title">Orders</h2>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>How do I place an order?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Simply browse our <a href="shop.html">Shop</a>, add items to your cart, and proceed to checkout. Fill in your delivery details and hit "Place Order". It's that easy — no account required!</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Can I modify or cancel my order after placing it?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>You can cancel or modify your order within 2 hours of placing it by contacting us on WhatsApp at +92 300 1234567. After 2 hours, the order may already be dispatched and cannot be changed.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Will I receive an order confirmation?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! After placing your order you'll see an on-screen confirmation with your order number. We also send a confirmation message to the phone number provided at checkout.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Can I track my order?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! Once your order is dispatched, we'll share a tracking number via WhatsApp. You can use it to track your parcel through our courier partner's website in real time.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <div class="faq-group" data-cat="delivery" style="display:none;">
+            <div class="faq-group-header">
+              <span class="faq-group-icon">🚚</span>
+              <h2 class="faq-group-title">Delivery</h2>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>How long does delivery take?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Standard delivery takes 2–4 business days across Pakistan. Major cities like Lahore, Karachi, and Islamabad usually receive orders within 1–2 days. Remote areas may take up to 5–6 days.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Is delivery free?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Delivery is FREE on all orders above Rs. 2,000. For orders below Rs. 2,000, a flat delivery fee of Rs. 150 applies — regardless of how many items you order.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Do you deliver all over Pakistan?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! We deliver to all cities and towns across Pakistan including Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Sialkot, Gujranwala, and more.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Which courier service do you use?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>We use trusted courier partners including TCS, Leopards, and BlueEx depending on your location and order size, to ensure safe and timely delivery.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Returns -->
+          <div class="faq-group" data-cat="returns" style="display:none;">
+            <div class="faq-group-header">
+              <span class="faq-group-icon">↩️</span>
+              <h2 class="faq-group-title">Returns & Refunds</h2>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>What is your return policy?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>We offer a 7-day return policy. If you're not satisfied with your product, contact us within 7 days of receiving it. The item must be unused, in original packaging, and in the same condition as received.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>How do I initiate a return?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Contact us on WhatsApp (+92 300 1234567) or email (info@eleczio.pk) with your order number and reason for return. Our team will guide you through the process within 24 hours.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>How long does a refund take?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Once we receive and inspect the returned item, refunds are processed within 3–5 business days. The refund will be issued via EasyPaisa, JazzCash, or bank transfer depending on your preference.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>What if I received a damaged or wrong item?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>We sincerely apologize for the inconvenience! Contact us immediately with photos of the item. We'll arrange a free pickup and send a replacement or full refund within 48 hours — no questions asked.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products -->
+          <div class="faq-group" data-cat="products" style="display:none;">
+            <div class="faq-group-header">
+              <span class="faq-group-icon">📦</span>
+              <h2 class="faq-group-title">Products</h2>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Are your products original / authentic?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Absolutely. We source directly from verified manufacturers and authorized distributors. Every product passes quality inspection before being listed or shipped. We do not sell counterfeits.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Are the accessories compatible with my phone?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Most of our accessories — cases, chargers, cables, screen protectors — are universal or available for specific models. Product descriptions clearly mention compatibility. If unsure, message us on WhatsApp before ordering.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Do products come with a warranty?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! Electronics like chargers, earbuds, and power banks come with a 3-month warranty against manufacturing defects. Accessories like cases and cables come with our 7-day satisfaction guarantee.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Can I request a product not listed on the website?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! We take custom wholesale requests. If you need a specific product in bulk that isn't listed, contact us via WhatsApp or email and we'll do our best to source it for you at competitive prices.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="faq-group" data-cat="payment" style="display:none;">
+            <div class="faq-group-header">
+              <span class="faq-group-icon">💳</span>
+              <h2 class="faq-group-title">Payment</h2>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>What payment methods do you accept?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>We currently offer Cash on Delivery (COD) for all orders across Pakistan. We also accept EasyPaisa and JazzCash for advance payments. Bank transfer is available for large wholesale orders.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Is Cash on Delivery available everywhere?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! COD is available across all major cities and most remote areas of Pakistan. In very rare remote locations, advance payment may be required — our team will inform you if this applies to your order.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Are there any hidden charges?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Absolutely not. We believe in full transparency. The price you see is what you pay — plus Rs. 150 delivery (waived on orders above Rs. 2,000). No hidden taxes, processing fees, or surprises.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wholesale -->
+          <div class="faq-group" data-cat="wholesale" style="display:none;">
+            <div class="faq-group-header">
+              <span class="faq-group-icon">🏪</span>
+              <h2 class="faq-group-title">Wholesale</h2>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Do you offer wholesale / bulk pricing?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! Wholesale pricing is our specialty. The more you order, the lower the price per unit. Contact us on WhatsApp with your required quantity and we'll send you a custom wholesale quote within hours.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>What is the minimum order quantity for wholesale?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>For wholesale discounts, the minimum order is typically 10 units per product. However, mixed orders (different products) are also considered. Contact us to discuss your specific requirements.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Can retailers open a business account?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes! Registered retailers and shop owners can open a business account with ElecZio for priority pricing, dedicated support, and monthly billing. Contact us to get started.</p>
+                </div>
+              </div>
+              <div class="faq-item glass-card">
+                <button class="faq-question">
+                  <span>Can I get product samples before bulk ordering?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Yes, we offer sample orders at regular pricing before you commit to a large wholesale purchase. This lets you check quality firsthand before investing in bulk stock.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- end faq-content -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Still Have Questions CTA ===== -->
+  <section class="faq-cta-section">
+    <div class="container">
+      <div class="faq-cta glass-card reveal">
+        <div class="faq-cta-icon">💬</div>
+        <h2 class="faq-cta-title">Still have questions?</h2>
+        <p class="faq-cta-sub">Our support team is ready to help you — reach out anytime</p>
+        <div class="faq-cta-btns">
+          <a href="contact.html" class="btn btn-primary">Contact Us →</a>
+          <a href="https://wa.me/923001234567" class="btn btn-outline" target="_blank">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-inject"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ===== Navbar aur footer inject karo =====
+    document.getElementById('app-shell').innerHTML = renderNavbar('faq.html');
+    document.getElementById('footer-inject').innerHTML = renderFooter();
+    document.getElementById('cart-empty').style.display = 'flex';
+
+    // ===== FAQ Category Switching =====
+    const navBtns = document.querySelectorAll('.faq-nav-btn');
+    const faqGroups = document.querySelectorAll('.faq-group');
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Active button switch
+        navBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Show correct group
+        const cat = btn.dataset.cat;
+        faqGroups.forEach(group => {
+          group.style.display = group.dataset.cat === cat ? 'block' : 'none';
+        });
+
+        // On mobile, scroll to content
+        if (window.innerWidth <= 768) {
+          document.querySelector('.faq-content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ===== Accordion Toggle =====
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const arrow = btn.querySelector('.faq-arrow');
+        const isOpen = item.classList.contains('open');
+
+        // Close all in same group
+        const group = item.closest('.faq-list');
+        group.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-answer').style.maxHeight = '0';
+          openItem.querySelector('.faq-arrow').textContent = '+';
+        });
+
+        // Open clicked (if it was closed)
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          arrow.textContent = '−';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
